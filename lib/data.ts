@@ -51,7 +51,7 @@ export interface BlogPost {
 \*-----------------------------------*/
 
 export const profile = {
-  name: 'Furqan Arshad',
+  name: 'Muddasar Ali Ghafoor',
   role: 'Web Developer & UI/UX Designer',
   tagline: 'I build clean, fast websites and interfaces that are easy to use.',
   avatar: '/images/avatar.png',
@@ -63,7 +63,7 @@ export const profile = {
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3405.41342546118!2d74.21006887506452!3d31.402733652945667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3918ffd0bc7c5f71%3A0x879e9b82857bcd94!2sCOMSATS%20University!5e0!3m2!1sen!2s!4v1752651545696!5m2!1sen!2s',
   about: [
     'I am a web developer and designer who enjoys turning complicated problems into simple, clear interfaces. Most of my work sits somewhere between design and front-end code.',
-    'I care about the details that people actually feel — fast pages, readable type, and layouts that behave the same on a phone as on a desktop.',
+    'I care about the details that people actually feel - fast pages, readable type, and layouts that behave the same on a phone as on a desktop.',
   ],
 };
 
@@ -81,12 +81,12 @@ export const socials: SocialLink[] = [
 export const education: TimelineItem[] = [
   {
     title: 'COMSATS University, Lahore',
-    period: '2021 — 2025',
-    description: 'BS Computer Science, with coursework focused on web technologies and human–computer interaction.',
+    period: '2021 - 2025',
+    description: 'BS Computer Science, with coursework focused on web technologies and human-computer interaction.',
   },
   {
     title: 'Punjab College, Lahore',
-    period: '2019 — 2021',
+    period: '2019 - 2021',
     description: 'Pre-engineering, where I started building my first websites on the side.',
   },
 ];
@@ -94,12 +94,12 @@ export const education: TimelineItem[] = [
 export const experience: TimelineItem[] = [
   {
     title: 'Freelance Web Developer',
-    period: '2023 — Present',
+    period: '2023 - Present',
     description: 'Designing and building websites for small businesses and personal brands, from first wireframe to deployment.',
   },
   {
     title: 'Front-end Intern',
-    period: '2022 — 2023',
+    period: '2022 - 2023',
     description: 'Worked on component libraries and page templates, and helped move an older site to a responsive layout.',
   },
 ];
@@ -115,7 +115,7 @@ export const services: Service[] = [
   {
     title: 'Web design',
     icon: '/images/service-1.svg',
-    description: 'Clean, modern layouts designed around your content — not around a template.',
+    description: 'Clean, modern layouts designed around your content - not around a template.',
   },
   {
     title: 'Web development',

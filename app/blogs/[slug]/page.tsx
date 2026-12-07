@@ -1,11 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import matter from 'gray-matter';
 import ReactMarkdown from 'react-markdown';
-import { blogPosts } from '@/lib/data';
+import { blogPosts, profile } from '@/lib/data';
 import '../blogs.css';
 
 interface PageProps {
@@ -15,6 +16,17 @@ interface PageProps {
 /** Pre-render one page per post so every slug is a real, linkable URL. */
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
+}
+
+/** Gives each post its own browser-tab title and description. */
+export function generateMetadata({ params }: PageProps): Metadata {
+  const post = blogPosts.find((item) => item.slug === params.slug);
+  if (!post) return {};
+
+  return {
+    title: `${post.title} — ${profile.name}`,
+    description: post.text,
+  };
 }
 
 /** Reads /public/blogs/<slug>.md and splits front matter from the body. */

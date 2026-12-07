@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useForm } from '@/hooks/useForm';
 import { profile, socials } from '@/lib/data';
 import './contact.css';
@@ -8,6 +8,22 @@ import './contact.css';
 export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const isValid = useForm(formRef);
+  const [sent, setSent] = useState<boolean>(false);
+
+  // Demo only: there is no backend yet, so the message isn't delivered anywhere.
+  // This stops the browser from reloading the page with the fields in the URL.
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    e.currentTarget.reset();
+    setSent(true);
+  };
+
+  // Put the button label back after a few seconds.
+  useEffect(() => {
+    if (!sent) return;
+    const timer = setTimeout(() => setSent(false), 4000);
+    return () => clearTimeout(timer);
+  }, [sent]);
 
   return (
     <article className="contact" data-page="contact">
@@ -86,7 +102,7 @@ export default function Contact() {
 
       <section className="contact-form">
         <h2 className="section-title">Send a message</h2>
-        <form ref={formRef} className="form">
+        <form ref={formRef} className="form" onSubmit={handleSubmit}>
           <div className="input-wrapper">
             <input
               type="text"
@@ -114,7 +130,7 @@ export default function Contact() {
           ></textarea>
           <button className="form-btn" type="submit" disabled={!isValid} data-form-btn>
             <ion-icon name="paper-plane"></ion-icon>
-            <span>Send Message</span>
+            <span aria-live="polite">{sent ? 'Message sent!' : 'Send Message'}</span>
           </button>
         </form>
       </section>

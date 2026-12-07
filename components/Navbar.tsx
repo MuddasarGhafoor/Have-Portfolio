@@ -16,6 +16,8 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-inner">
+        {/* plain img so the logo keeps its CSS sizing */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <Link href="/"><img src="/logo.png" alt="have" className="logo" /></Link>
 
         <div className="nav-links">

@@ -82,6 +82,7 @@ export default function About() {
             <li className="service-item" key={index}>
               <div className="service-icon-box">
                 {/* plain img: next/image refuses to optimise SVG without dangerouslyAllowSVG */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={service.icon} alt="" width={28} height={28} />
               </div>
               <div className="service-content-box">

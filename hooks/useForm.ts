@@ -19,14 +19,19 @@ export function useForm(formRef: RefObject<HTMLFormElement>) {
       }
     };
 
+    // 'reset' fires before the fields are cleared, so re-check on the next tick.
+    const onReset = () => setTimeout(checkValidity, 0);
+
     inputs.forEach((input) => {
       input.addEventListener('input', checkValidity);
     });
+    form.addEventListener('reset', onReset);
 
     return () => {
       inputs.forEach((input) => {
         input.removeEventListener('input', checkValidity);
       });
+      form.removeEventListener('reset', onReset);
     };
   }, [formRef]);
 
