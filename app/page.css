@@ -1,0 +1,89 @@
+/*-----------------------------------*\
+  #HOME
+\*-----------------------------------*/
+
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  padding: 30px 0;
+}
+
+.intro-avatar {
+  flex-shrink: 0;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  padding: 8px;
+  background: var(--border-gradient-onyx);
+  box-shadow: var(--shadow-4);
+}
+
+.intro-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--eerie-black-1);
+}
+
+.intro-greeting {
+  color: var(--light-gray-70);
+  font-size: var(--fs-5);
+  margin-bottom: 4px;
+}
+
+.intro-name {
+  color: var(--white-1);
+  font-size: 44px;
+  font-weight: var(--fw-600);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.intro-role {
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-4);
+  font-weight: var(--fw-500);
+  margin-bottom: 16px;
+}
+
+.intro-tagline {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/*-----------------------------------*\
+  #RESPONSIVE
+\*-----------------------------------*/
+
+@media (max-width: 768px) {
+  .intro {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+    padding: 10px 0;
+  }
+
+  .intro-avatar {
+    width: 200px;
+    height: 200px;
+  }
+
+  .intro-name {
+    font-size: 32px;
+  }
+
+  .intro-actions {
+    justify-content: center;
+  }
+}
