@@ -189,7 +189,9 @@ This is a learning project. The names, links, projects, blog posts and contact d
 
 ## License
 
-Released under the [MIT License](LICENSE).
+The source code is released under the [MIT License](LICENSE). © 2026 Muddasar Ali Ghafoor.
+
+The images in `public/images/` (the avatar, client logos, testimonial photos, and blog and project images) are placeholder artwork that may come from third parties, and are **not** covered by the license.
 
 ---
 
